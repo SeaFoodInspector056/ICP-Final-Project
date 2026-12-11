@@ -71,6 +71,7 @@ static void remove_head(Product *p)
 {
     Batch *old = p->head;
     p->head = old->next;
+
     if (!p->head) p->tail = NULL;
 
     free(old);
