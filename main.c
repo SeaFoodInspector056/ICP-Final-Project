@@ -6,17 +6,20 @@
 int main()
 {
     char line[132];
+
     while (fgets(line, sizeof(line), stdin)) {
         char *args[5];
         int cnt = 0;
 
         for (char *word = strtok(line, " \t\r\n"); word && cnt < 5;
-             word = strtok(NULL, " \t\r\n"))
+             word = strtok(NULL, " \t\r\n")) {
             args[cnt++] = word;
+        }
 
         if (cnt == 0) continue;
 
         const char *cmd = args[0];
+
         if (!strcmp(cmd, "IMPORT")) import_stock(args[1]);
         else if (!strcmp(cmd, "PRICE")) set_price(args[1], atoi(args[2]));
         else if (!strcmp(cmd, "QUERY")) query(args[1]);
